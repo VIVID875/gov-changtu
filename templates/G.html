@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教育发展“十五五”规划 · 一图读懂</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:#07203f;}
+  body{
+    display:flex;justify-content:center;align-items:flex-start;
+    font-family:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ============ 画布 750 ============ */
+  .poster{
+    position:relative;width:750px;overflow:hidden;
+    background:
+      linear-gradient(180deg,rgba(6,42,104,.30) 0%,rgba(6,42,104,.10) 6%,rgba(6,42,104,0) 13%),
+      radial-gradient(1150px 880px at 26% 9%,rgba(155,218,255,.40) 0%,rgba(155,218,255,.10) 46%,rgba(155,218,255,0) 70%),
+      radial-gradient(980px 820px at 92% 46%,rgba(120,200,255,.22) 0%,rgba(120,200,255,0) 66%),
+      linear-gradient(122deg,transparent 30%,rgba(255,255,255,.06) 45%,rgba(255,255,255,.012) 55%,transparent 66%),
+      radial-gradient(1250px 1080px at -10% 88%,rgba(4,38,96,.36) 0%,rgba(4,38,96,0) 64%),
+      radial-gradient(1200px 1020px at 110% 100%,rgba(4,38,96,.28) 0%,rgba(4,38,96,0) 62%),
+      linear-gradient(170deg,#1169E5 0%,#1a7ad9 10%,#2b8ddb 24%,#3298e1 40%,#3095dd 60%,#2a8ad6 76%,#186fce 90%,#0f5ec3 100%);
+  }
+
+  /* ============ 报头 ============ */
+  .hero{position:relative;padding:64px 40px 0;text-align:center;}
+  .hero .glow{position:absolute;left:50%;top:330px;width:780px;height:760px;transform:translateX(-50%);
+    background:radial-gradient(closest-side,rgba(178,226,255,.26),rgba(178,226,255,0) 74%);pointer-events:none;}
+
+  .t1{
+    position:relative;font-family:"YouSheBiaoTiHei",sans-serif;
+    font-size:133px;font-weight:400;line-height:1;color:#fff;
+    letter-spacing:.035em;text-indent:.035em;
+    text-shadow:0 4px 0 rgba(8,48,112,.20),0 10px 24px rgba(6,40,96,.26);
+  }
+  .t2{
+    position:relative;display:flex;align-items:flex-start;justify-content:center;
+    margin-top:22px;line-height:1;white-space:nowrap;
+  }
+  .t2 .q{font-family:"YouSheBiaoTiHei",sans-serif;font-size:44px;font-weight:400;color:#FFD873;margin-top:10px;line-height:1;letter-spacing:0;}
+  .t2 .q.q2{margin-left:3px;}
+  .t2 .big{
+    display:inline-block;font-family:"YouSheBiaoTiHei",sans-serif;
+    font-size:120px;font-weight:400;line-height:1;
+    letter-spacing:-.02em;margin:0 -6px;padding-right:.09em;
+    background:linear-gradient(180deg,#FFFDEF 0%,#FFF3C4 28%,#FFDD7B 56%,#FBAC26 84%,#F29211 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 0 rgba(139,66,0,.18)) drop-shadow(0 8px 16px rgba(6,40,96,.24));
+  }
+  .t2 .small{
+    font-family:"YouSheBiaoTiHei",sans-serif;
+    font-size:111px;font-weight:400;color:#fff;line-height:1;letter-spacing:.03em;margin-top:12px;margin-left:0;
+    text-shadow:0 4px 0 rgba(8,48,112,.20),0 9px 20px rgba(6,40,96,.24);
+  }
+  .sub{position:relative;display:flex;align-items:center;justify-content:center;gap:22px;margin-top:30px;}
+  .sub i{display:block;width:104px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.8));}
+  .sub i:last-child{background:linear-gradient(90deg,rgba(255,255,255,.8),rgba(255,255,255,0));}
+  .sub span{font-size:44px;font-weight:800;color:#fff;letter-spacing:.26em;text-indent:.26em;
+    text-shadow:0 3px 10px rgba(6,40,96,.32);}
+
+  .hero-illus{position:relative;display:block;width:604px;margin:14px auto 12px;}
+
+  /* ============ 卡片 ============ */
+  .card{
+    position:relative;z-index:2;margin:0 36px;padding:34px 30px 32px;
+    border-radius:24px;
+    background:linear-gradient(180deg,#ffffff 0%,#fcffff 40%,#f3fbff 74%,#eaf7ff 100%);
+    box-shadow:0 12px 28px rgba(4,38,96,.20),inset 0 0 0 1px rgba(255,255,255,.92),
+               inset 0 2px 0 rgba(255,255,255,.9);
+  }
+  .card + .card{margin-top:44px;}
+
+  /* 导语卡 */
+  .intro{padding-top:90px;}
+  .tab{
+    position:absolute;top:22px;left:26px;height:46px;display:flex;align-items:center;gap:9px;
+    padding:0 30px 0 18px;border-radius:6px;
+    background:linear-gradient(100deg,#1a6ec0 0%,#2b87d0 55%,#46a3dd 100%);
+    color:#fff;font-size:26px;font-weight:700;letter-spacing:.04em;
+    box-shadow:0 6px 14px rgba(6,50,110,.26);
+  }
+  .tab::after{content:"";position:absolute;right:-11px;top:0;width:0;height:0;
+    border-top:23px solid transparent;border-bottom:23px solid transparent;
+    border-left:11px solid #43a1dc;}
+  .tab .arw{width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;
+    border-left:10px solid rgba(255,255,255,.95);}
+  .ticks{position:absolute;top:34px;right:30px;display:flex;gap:7px;}
+  .ticks i{display:block;width:3px;height:14px;border-radius:2px;background:#b9e2f6;}
+  .ticks i:nth-child(3n){height:10px;}
+  .ticks i:nth-child(4n){height:12px;}
+
+  p.body{font-size:27px;line-height:1.56;color:#17385c;text-align:justify;letter-spacing:0;}
+  p.body + p.body{margin-top:18px;}
+
+  .goal{
+    margin:22px 0;padding:16px 0;text-align:center;
+    font-size:31px;font-weight:900;letter-spacing:.14em;text-indent:.14em;color:#0a6b3a;
+    border-radius:8px;
+    background:linear-gradient(100deg,#a5e5b6 0%,#bfeecd 45%,#cdf2d8 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(12,110,60,.10),
+               inset 2px 0 6px rgba(255,255,255,.45),0 2px 6px rgba(10,90,50,.12);
+  }
+  .goal i{font-style:normal;letter-spacing:.06em;padding:0 9px;}
+
+  /* ============ 缎带 ============ */
+  .band{
+    position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:16px;
+    width:68%;height:84px;margin:84px auto -8px;border-radius:20px;padding-bottom:10px;
+    background:linear-gradient(96deg,#0d5aae 0%,#0a4f9f 38%,#0d5ba8 62%,#1470bb 100%);
+    box-shadow:0 8px 20px rgba(3,32,74,.34),inset 0 2px 0 rgba(255,255,255,.22),
+               inset 0 0 0 1px rgba(255,255,255,.10);
+  }
+  .band span{font-size:33px;font-weight:900;color:#fff;letter-spacing:.14em;text-indent:.14em;
+    text-shadow:0 2px 6px rgba(2,30,70,.5);}
+  .band em{width:14px;height:14px;background:linear-gradient(140deg,#d9efff,#8ecdf2);
+    transform:rotate(45deg);border-radius:2px;box-shadow:0 0 9px rgba(150,215,255,.7);}
+
+  /* ============ 编号卡 ============ */
+  .numcard{padding-top:30px;}
+  .nhead{display:flex;align-items:center;gap:14px;}
+  .num{position:relative;flex:0 0 auto;font-size:86px;font-weight:900;line-height:.84;
+    letter-spacing:-.02em;color:#cbe7fa;padding-right:6px;}
+  .num::after{content:"";position:absolute;left:4px;bottom:-10px;width:64px;height:4px;border-radius:3px;
+    background:linear-gradient(90deg,#bfe2f7,rgba(191,226,247,0));}
+  .nttl{flex:1;font-size:43px;font-weight:900;line-height:1.28;color:#0d5fa9;letter-spacing:.01em;}
+  .nbody{margin-top:22px;}
+
+  .item{position:relative;margin-bottom:7px;padding:8px 16px 8px 42px;
+    font-size:26px;font-weight:500;line-height:1.5;color:#16375c;border-radius:5px;
+    background:linear-gradient(90deg,#dff4ff 0%,#effaff 62%,#fbffff 100%);}
+  .item::before{content:"";position:absolute;left:16px;top:21px;width:13px;height:13px;
+    border-radius:3px;background:linear-gradient(160deg,#4b9adf,#2470bd);}
+
+  .pill{display:block;margin-top:8px;padding:13px 14px;text-align:center;
+    font-size:25px;font-weight:700;letter-spacing:.03em;color:#fff;border-radius:6px;
+    background:linear-gradient(100deg,#3f8ed2 0%,#4b9cdd 40%,#64b6ea 78%,#78c4f3 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 6px rgba(8,58,108,.18);
+    text-shadow:0 1px 3px rgba(4,44,96,.32);}
+
+  /* ============ 打勾 / 箭头 ============ */
+  .chk-row{display:flex;align-items:center;gap:18px;margin-bottom:12px;padding:14px 16px;border-radius:7px;
+    background:linear-gradient(90deg,#e4f6ff 0%,#f3fcff 70%,#fbffff 100%);}
+  .chk-row:last-child{margin-bottom:0;}
+  .chk{flex:0 0 54px;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(165deg,#3d95de 0%,#2069b4 100%);
+    box-shadow:0 3px 8px rgba(10,58,110,.22),inset 0 2px 0 rgba(255,255,255,.36);}
+  .chk svg{width:28px;height:28px;}
+  .chk-row p{font-size:26px;font-weight:700;line-height:1.45;color:#0f61aa;text-wrap:balance;}
+
+  .ar-row{position:relative;margin-bottom:8px;padding:12px 16px 12px 44px;border-radius:6px;
+    background:linear-gradient(90deg,#e9f7ff 0%,#f5fcff 66%,#fdffff 100%);}
+  .ar-row:last-child{margin-bottom:0;}
+  .ar-row::before{content:"";position:absolute;left:19px;top:50%;margin-top:-9px;width:0;height:0;
+    border-top:9px solid transparent;border-bottom:9px solid transparent;
+    border-left:14px solid #8cc6e6;}
+  .ar-row p{font-size:26px;font-weight:700;line-height:1.45;color:#0f61aa;}
+
+  /* ============ 页脚 ============ */
+  .ft{position:relative;margin-top:48px;padding:34px 40px 56px;text-align:center;}
+  .ft h4{font-size:26px;font-weight:700;color:#fff;letter-spacing:.08em;
+    text-shadow:0 2px 8px rgba(4,34,80,.4);}
+  .ft .line{width:170px;height:1px;margin:18px auto;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.5),rgba(255,255,255,0));}
+  .ft .chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+  .ft .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:6px;
+    font-size:19px;color:rgba(255,255,255,.9);background:rgba(255,255,255,.15);}
+  .ft .chip i{width:15px;height:15px;border-radius:3px;background:rgba(255,255,255,.85);}
+  .ft .note{margin-top:18px;font-size:18px;color:rgba(255,255,255,.6);letter-spacing:.05em;}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- ================= 报头 ================= -->
+  <header class="hero">
+    <div class="glow"></div>
+    <div style="position:absolute;left:44px;top:112px;width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.7)"></div>
+    <div style="position:absolute;left:86px;top:196px;width:9px;height:9px;border-radius:50%;background:rgba(255,232,150,.9)"></div>
+    <div style="position:absolute;right:66px;top:92px;width:21px;height:21px;border-radius:50%;background:rgba(255,255,255,.28)"></div>
+    <div style="position:absolute;right:112px;top:172px;width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.5)"></div>
+    <div style="position:absolute;left:22px;top:252px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.09)"></div>
+    <div style="position:absolute;right:20px;top:246px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.09)"></div>
+
+    <div class="t1">教育发展</div>
+    <div class="t2">
+      <span class="q">“</span><span class="big">十五五</span><span class="q q2">”</span><span class="small">规划</span>
+    </div>
+    <div class="sub"><i></i><span>一图读懂</span><i></i></div>
+
+    <img class="hero-illus" src="assets/hero.png" alt="报头插画占位，替换为需求方提供的图">
+  </header>
+
+  <!-- ================= 总体要求 ================= -->
+  <section class="card intro">
+    <div class="tab"><span class="arw"></span>总体要求</div>
+    <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="body">坚持教育优先发展，把立德树人作为根本任务，统筹推进学前教育、义务教育、高中阶段教育、职业教育和高等教育协调发展。坚持以人民为中心发展教育，持续扩大优质教育资源供给，促进教育公平，办好家门口的每一所学校。深化教育综合改革，改进评价方式，推进教育数字化，加强教师队伍建设，全面提升教育服务经济社会发展的能力，努力办好人民满意的教育。坚持健康第一、五育并举，促进学生全面发展。</p>
+    <div class="goal">到<i>2030</i>年</div>
+    <p class="body">教育现代化建设取得显著进展，高质量教育体系基本建成，教育对经济社会发展的支撑引领作用显著增强，教育对科技和人才的支撑作用明显提升，人民群众教育获得感持续增强，教育的国际影响力、竞争力和话语权显著跃升。</p>
+  </section>
+
+  <!-- ================= 扎实战略任务 ================= -->
+  <div class="band"><em></em><span>扎实战略任务</span><em></em></div>
+
+  <section class="card numcard">
+    <div class="nhead">
+      <div class="num">01</div>
+      <h2 class="nttl">塑造立德树人新格局</h2>
+    </div>
+    <div class="nbody">
+      <div class="item">高质量实施新时代立德树人工程。</div>
+      <div class="item">全面实施新时代高校思政课课程方案。</div>
+      <div class="item">在教育系统加快构建哲学社会科学自主知识体系。</div>
+      <div class="item">大力推进体美劳教育。</div>
+      <div class="item">着力提升学生身心健康水平。</div>
+      <span class="pill">思政引领力提升计划</span>
+      <span class="pill">新时代思政课质量提升计划</span>
+      <span class="pill">中国特色哲学社会科学学科体系建设计划</span>
+    </div>
+  </section>
+
+  <section class="card numcard">
+    <div class="nhead">
+      <div class="num">02</div>
+      <h2 class="nttl">强化教育对科技和人才的支撑作用</h2>
+    </div>
+    <div class="nbody">
+      <div class="item">扎实推进新一轮“双一流”建设。</div>
+      <div class="item">启动高水平应用型本科高校“双优”建设。</div>
+      <div class="item">优化职业教育“双高”建设。</div>
+      <div class="item">大力推进学科交叉融合。</div>
+      <div class="item">提升高校科技创新能力。</div>
+      <div class="item">加大拔尖创新人才自主培养力度。</div>
+      <span class="pill">新一轮“双一流”建设计划</span>
+      <span class="pill">高水平应用型本科高校“双优”建设计划</span>
+      <span class="pill">职业教育“双高”建设计划</span>
+      <span class="pill">国家交叉学科中心建设计划</span>
+      <span class="pill">高校科技创新能力提升计划</span>
+      <span class="pill">国家关键领域战略人才培养计划</span>
+    </div>
+  </section>
+
+  <section class="card numcard">
+    <div class="nhead">
+      <div class="num">03</div>
+      <h2 class="nttl">全面提升教育公共服务质量和水平</h2>
+    </div>
+    <div class="nbody">
+      <div class="item">推进学前教育优质普惠发展。</div>
+      <div class="item">推动义务教育优质均衡发展。</div>
+      <div class="item">促进高中阶段学校多样化发展。</div>
+      <div class="item">办好特殊教育。</div>
+      <div class="item">提高职业学校办学能力。</div>
+      <div class="item">优化终身学习公共服务。</div>
+      <span class="pill">基础教育“提质”计划</span>
+      <span class="pill">高校毕业生高质量充分就业促进计划</span>
+      <span class="pill">终身教育体系与学习型社会建设计划</span>
+    </div>
+  </section>
+
+  <section class="card numcard">
+    <div class="nhead">
+      <div class="num">04</div>
+      <h2 class="nttl">培养造就高水平教师队伍</h2>
+    </div>
+    <div class="nbody">
+      <div class="item">实施教育家精神铸魂强师行动。</div>
+      <div class="item">构建高水平教师发展体系。</div>
+      <div class="item">强化教师待遇保障。</div>
+      <span class="pill">教师发展行动计划</span>
+    </div>
+  </section>
+
+  <section class="card numcard">
+    <div class="nhead">
+      <div class="num">05</div>
+      <h2 class="nttl">扩大高水平教育对外开放</h2>
+    </div>
+    <div class="nbody">
+      <div class="item">有效利用世界一流教育资源和创新要素。</div>
+      <div class="item">着力打造具有全球影响力的中国教育品牌。</div>
+      <div class="item">参与引领全球教育治理。</div>
+      <span class="pill">中国教育全球影响力提升计划</span>
+    </div>
+  </section>
+
+  <!-- ================= 加强规划布局 ================= -->
+  <div class="band"><em></em><span>加强规划布局</span><em></em></div>
+
+  <section class="card">
+    <div class="chk-row">
+      <span class="chk"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.6l4.1 4.1L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <p>完善适应学龄人口变化的<br>教育资源前瞻性布局</p>
+    </div>
+    <div class="chk-row">
+      <span class="chk"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.6l4.1 4.1L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <p>强化支撑国家重大战略的<br>教育区域布局</p>
+    </div>
+    <div class="chk-row">
+      <span class="chk"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.6l4.1 4.1L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <p>优化服务现代化产业体系<br>建设的人才培养布局</p>
+    </div>
+  </section>
+
+  <!-- ================= 深化综合改革 ================= -->
+  <div class="band"><em></em><span>深化综合改革</span><em></em></div>
+
+  <section class="card">
+    <div class="ar-row"><p>树立和践行科学的教育发展理念</p></div>
+    <div class="ar-row"><p>强化一体推进教育科技人才工作协同</p></div>
+    <div class="ar-row"><p>优化教育管理运行机制</p></div>
+    <div class="ar-row"><p>深化教育评价改革</p></div>
+    <div class="ar-row"><p>推进教育数字化变革</p></div>
+    <div class="ar-row"><p>完善教育战略性投入机制和法治保障</p></div>
+    <span class="pill" style="margin-top:14px;">国家教育数字化战略行动计划</span>
+  </section>
+
+  <!-- ================= 强化组织实施 ================= -->
+  <div class="band"><em></em><span>强化组织实施</span><em></em></div>
+
+  <section class="card">
+    <p class="body">健全规划实施机制，加强统筹协调，明确责任分工，形成上下联动、部门协同、社会参与的工作格局。建立规划实施监测评估和督导机制，定期开展实施情况评估，将评估结果作为资源配置和政策调整的重要依据。加强经费保障和法治保障，完善配套政策，健全规划实施的保障机制。及时总结推广典型经验，加强宣传解读，凝聚社会共识，确保规划确定的目标任务落地见效。加强对规划实施情况的跟踪分析和督促检查，及时研究解决实施中的突出问题。</p>
+  </section>
+
+  <!-- ================= 页脚 ================= -->
+  <footer class="ft">
+    <h4>教育发展“十五五”规划 · 一图读懂</h4>
+    <div class="line"></div>
+    <div class="chips">
+      <span class="chip"><i></i>政策解读</span>
+      <span class="chip"><i></i>政务新媒体</span>
+      <span class="chip"><i></i>一图读懂</span>
+    </div>
+    <div class="note">版面为样式复刻模板 · 文字与页脚署名请按需替换</div>
+  </footer>
+
+</div>
+</body>
+</html>

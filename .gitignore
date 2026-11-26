@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 出图产物（示例图已单独放 examples/，这里忽略日常渲染）
+*.png
+*.jpg
+!examples/*.jpg
+!assets/*.png
+!templates/assets/*.png
+
+# 临时项目目录
+output/
+_qa/

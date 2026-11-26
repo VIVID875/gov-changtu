@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>蓝青卡片流派 · 版式样张（深底 + 三件结构件）</title>
+<style>
+  /* ============================================================
+     配色令牌（全篇唯一色彩来源，改色只改这里）
+     色相统一在 216–222（蓝），唯一暖色为 40（金），不做第二种暖色
+     ============================================================ */
+  :root{
+    /* 底色阶梯：顶深 → 上中亮 → 底部深 */
+    --bg-0:#3B7FDD;  --bg-1:#448AEA;  --bg-2:#4A94EF;
+    --bg-3:#4388E5;  --bg-4:#387EDA;  --bg-5:#2A69C6;
+    --bg-6:#1B54AE;  --bg-7:#124491;  --bg-8:#0E3E86;
+
+    /* 标题条：左亮右沉（同参考图的光照方向） */
+    --bar-1:#5A93F7; --bar-2:#3C73E3; --bar-3:#2A57C0;
+    /* 序号圆：比条亮一档，同一色相 */
+    --cyl-1:#4E8CF6; --cyl-2:#2C60D2; --cyl-3:#173E9C;
+
+    /* 深底容器（框套卡 / 页脚） */
+    --ink-1:#11407F; --ink-2:#0A2C63; --ink-3:#061D47; --foot:#072C66;
+
+    /* 浅蓝（导语卡 / 指标卡底） */
+    --sky-1:#EDF6FF; --sky-2:#D6EAFE; --sky-3:#C6E0FA; --sky-4:#F2F7FF;
+
+    /* 文字 */
+    --tx-dark:#17233A;   /* 白卡正文 */
+    --tx-soft:#55637C;   /* 白卡次要 */
+    --tx-blue:#0B4AA8;   /* 白卡数字 */
+    --tx-lead:#10396E;   /* 导语正文 */
+    --tx-lead-2:#0A3E8E;
+
+    /* 唯一暖色：金 */
+    --gold:#FFDF6E; --gold-2:#F0B233; --gold-ink:#C86F08;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:#fff}
+  body{
+    width:1080px; margin:0; position:relative;
+    font-family:"Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    /* 底色：7 层平滑叠加（A 顶压深 B 上中主光 C 右次光 D 斜向光带 E/F 左右下暗区 G 主渐变） */
+    background:
+      linear-gradient(180deg, rgba(6,40,106,.38) 0%, rgba(6,40,106,.19) 10%, rgba(6,40,106,.05) 18%, rgba(6,40,106,0) 26%),
+      radial-gradient(1450px 1150px at 40% 9%, rgba(150,205,255,.34) 0%, rgba(150,205,255,.12) 44%, rgba(150,205,255,0) 70%),
+      radial-gradient(1250px 950px at 90% 49%, rgba(102,180,255,.20) 0%, rgba(102,180,255,0) 64%),
+      linear-gradient(122deg, transparent 26%, rgba(255,255,255,.085) 42%, rgba(255,255,255,.02) 54%, transparent 66%),
+      radial-gradient(1550px 1300px at -12% 88%, rgba(6,44,120,.46) 0%, rgba(6,44,120,0) 64%),
+      radial-gradient(1500px 1250px at 108% 103%, rgba(6,44,120,.36) 0%, rgba(6,44,120,0) 62%),
+      linear-gradient(158deg,
+        var(--bg-0) 0%, var(--bg-1) 14%, var(--bg-2) 28%, var(--bg-3) 42%,
+        var(--bg-4) 56%, var(--bg-5) 70%, var(--bg-6) 84%, var(--bg-7) 96%, var(--bg-8) 100%);
+    color:#fff; overflow:hidden;
+  }
+  .layer{position:relative; z-index:1}
+
+  /* ---------- 报头（左对齐，同参考长图） ---------- */
+  .head{padding:112px 81px 0; text-align:left}
+  .kicker{
+    display:inline-block; font-size:92px; font-weight:900; line-height:128px;
+    letter-spacing:.02em; color:#fff; padding:0 36px; border-radius:20px;
+    background:linear-gradient(158deg,#2C63DE 0%,#1C4DB8 58%,#153E97 100%);
+    box-shadow:0 12px 26px rgba(4,22,60,.34), inset 0 2px 0 rgba(255,255,255,.20),
+               inset 0 0 0 1.5px rgba(255,255,255,.09);
+  }
+  h1{font-size:108px; font-weight:900; line-height:1.18; letter-spacing:.01em;
+     margin:44px 0 0; text-shadow:0 4px 18px rgba(4,26,64,.28)}
+  .sub{font-size:46px; font-weight:400; color:rgba(255,255,255,.88); margin-top:36px; letter-spacing:.04em}
+
+  /* ---------- 报头插画：底边云朵形裁切 ---------- */
+  .hero{
+    margin-top:64px; width:1080px; height:800px; position:relative; overflow:hidden;
+    -webkit-clip-path:url(#cloudEdge); clip-path:url(#cloudEdge);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 46px,#000 110px);
+    mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 46px,#000 110px);
+  }
+  .hero img{width:100%; height:100%; object-fit:cover; object-position:center 54%; display:block}
+
+  /* ---------- 导语：白色虚线描边框 + 浅蓝底 + 深蓝字 + → 引导 ---------- */
+  .lead-wrap{padding:52px 81px 0}
+  .lead{border:3px dashed rgba(255,255,255,.72); border-radius:30px; padding:16px}
+  .lead-in{
+    background:linear-gradient(116deg,var(--sky-1) 0%,var(--sky-2) 48%,var(--sky-3) 100%);
+    border-radius:20px; padding:38px 40px 38px 42px;
+    box-shadow:0 8px 22px rgba(4,26,64,.24);
+  }
+  .lead p{font-size:46px; line-height:76px; color:var(--tx-lead); font-weight:500; letter-spacing:.01em}
+  .lead b{color:var(--tx-lead-2); font-weight:800}
+  .arrow{color:#1A56C0; font-weight:900; margin-left:14px; font-size:52px}
+
+  /* ---------- 板块标题：序号圆 + 对角圆角条 + 斜椭圆环 + 对角黄点 ---------- */
+  .sec{padding:96px 81px 0}
+  .sechead{position:relative; display:flex; flex-direction:column; align-items:center; margin-bottom:34px}
+  .deco{position:absolute; left:0; top:0; z-index:1; pointer-events:none}
+
+  /* 序号圆 128（= 条高 116 的 1.10 倍，同参考图 120:110 的比例） */
+  .cnum{
+    width:128px; height:128px; border-radius:50%; position:relative; z-index:3;
+    display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 34% 26%, var(--cyl-1) 0%, var(--cyl-2) 56%, var(--cyl-3) 100%);
+    box-shadow:
+      inset 0 0 0 1.5px rgba(255,255,255,.14),
+      inset 2px 3px 10px rgba(255,255,255,.08),
+      0 12px 26px rgba(4,26,64,.34);
+  }
+  /* 圆底柔光：让圆「坐」在条上方，不是浮着 */
+  .cnum::after{
+    content:""; position:absolute; left:50%; bottom:-32px; width:196px; height:82px;
+    transform:translateX(-50%); z-index:-1; border-radius:50%;
+    background:radial-gradient(closest-side, rgba(186,222,255,.28), rgba(186,222,255,0) 82%);
+  }
+  .cnum span{
+    font-size:100px; font-weight:900; line-height:1; letter-spacing:-.01em;
+    color:var(--gold); transform:translateY(1px);
+    text-shadow:0 3px 0 rgba(10,40,100,.26);
+  }
+
+  .bar-wrap{position:relative; margin-top:46px; width:840px; z-index:2}
+  .bar{
+    position:relative; z-index:2; height:116px; padding-bottom:5px;
+    display:flex; align-items:center; justify-content:center;
+    /* 对角圆角：左上 / 右下直角，右上 / 左下圆角 */
+    border-radius:0 37px 0 44px;
+    background:linear-gradient(97deg,var(--bar-1) 0%,var(--bar-2) 48%,var(--bar-3) 100%);
+    box-shadow:
+      0 14px 30px rgba(4,26,64,.34),
+      0 2px 0 rgba(255,255,255,.06),
+      inset 0 2px 0 rgba(255,255,255,.26),
+      inset 0 0 0 1.5px rgba(255,255,255,.09),
+      inset 0 -3px 0 rgba(8,28,78,.22);
+  }
+  .bar .ttl{font-size:70px; font-weight:900; letter-spacing:.03em; text-indent:.03em;
+            color:#fff; text-shadow:0 3px 9px rgba(4,22,64,.42)}
+  .dot{position:absolute; border-radius:50%; z-index:4}
+  .dot.d1{width:52px; height:52px; left:26px; top:-41px;
+    background:radial-gradient(circle at 38% 32%,#FFF4BC,var(--gold) 54%,var(--gold-2) 100%);
+    box-shadow:0 4px 12px rgba(4,26,64,.34), 0 0 18px rgba(255,210,80,.24)}
+  .dot.d2{width:30px; height:30px; right:17px; bottom:22px;
+    background:radial-gradient(circle at 38% 32%,#FFF0AE,#FFD65C 58%,#EAA824 100%);
+    box-shadow:0 3px 8px rgba(4,26,64,.30)}
+
+  /* ---------- 卡片：框套卡（外框 → 白缝 → 白内卡） ---------- */
+  .frame{
+    position:relative; z-index:2;   /* 盖住椭圆下缘，让白线"钻进"卡片 */
+    background:linear-gradient(166deg,var(--ink-1) 0%,var(--ink-2) 54%,var(--ink-3) 100%);
+    border-radius:44px; padding:22px;
+    box-shadow:0 18px 40px rgba(3,20,52,.44), 0 0 0 1px rgba(255,255,255,.10),
+               inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .card{background:#fff; border-radius:26px; padding:44px 44px 46px; color:var(--tx-dark);
+        box-shadow:0 2px 8px rgba(6,30,70,.08)}
+  .card .concl{font-size:51px; font-weight:900; line-height:1.35; margin-bottom:26px; letter-spacing:.01em}
+  ul.list{list-style:none}
+  ul.list li{position:relative; padding-left:32px; font-size:51px; line-height:90px; color:var(--tx-dark); margin-bottom:26px}
+  ul.list li:last-child{margin-bottom:0}
+  ul.list li::before{content:""; position:absolute; left:0; top:33px; width:12px; height:12px;
+                     border-radius:50%; background:#2A70D8}
+  .hl{color:var(--gold-ink); font-weight:800}
+
+  /* ---------- 指标卡 ---------- */
+  .metrics{display:flex; gap:24px; margin-top:40px}
+  .m{flex:1; display:flex; flex-direction:column; background:var(--sky-4); border-radius:24px;
+     padding:28px 22px 26px; min-height:330px}
+  .m .name{font-size:30px; line-height:1.35; color:var(--tx-soft); min-height:44px; text-wrap:balance}
+  .m .val{font-size:96px; font-weight:900; color:var(--tx-blue); line-height:1.04; letter-spacing:-.02em; margin-top:auto}
+  .m .unit{display:block; font-size:30px; font-weight:700; color:var(--tx-blue); margin-top:2px; letter-spacing:0}
+  .m .note{font-size:27px; color:var(--tx-soft); margin-top:12px; line-height:1.42; min-height:77px; text-wrap:balance}
+
+  /* ---------- 页脚 ---------- */
+  .foot{
+    margin-top:104px; background:var(--foot); padding:56px 81px 64px; text-align:center;
+    border-radius:40px 40px 0 0;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .qr{width:184px; height:184px; background:#fff; border-radius:12px; margin:0 auto 30px;
+      display:flex; align-items:center; justify-content:center; color:var(--foot); font-size:22px; line-height:1.4}
+  .foot .l1{font-size:27px; line-height:40px; color:rgba(255,255,255,.76)}
+  .foot .l2{font-size:27px; line-height:40px; color:rgba(255,255,255,.76); letter-spacing:.06em}
+  .tip{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:22px;color:rgba(255,255,255,.42)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="cloudEdge" clipPathUnits="userSpaceOnUse">
+      <path d="M0,0 L1080,0 L1080,712 C1053,822 957,810 930,700 C909,769 833,785 812,716 C779,839 659,821 626,698 C603,757 523,773 500,714 C470,827 362,815 332,702 C307,776 217,784 192,710 C157,805 35,793 0,698 L0,0 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<div class="layer">
+
+  <div class="head">
+    <div class="kicker">一图读懂</div>
+    <h1>××市安全生产<br>治本攻坚三年行动</h1>
+    <div class="sub">2026—2028 年 · 主要任务解读</div>
+  </div>
+
+  <div class="hero">
+    <img src="assets/hero-b.png" alt="报头插画位，替换为需求方提供的图">
+  </div>
+
+  <div class="lead-wrap">
+    <div class="lead">
+      <div class="lead-in">
+        <p>聚焦重点领域，从<b>责任、源头、监管</b>三端发力，推动向<span class="hl">事前预防</span>转型。<span class="arrow">→</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sechead">
+      <!-- 白线是一只斜置扁椭圆（半轴 126×52、倾角 −43°），条压在它上面，
+           只露上拱 / 左缘 / 下缘；右半被条盖住 -->
+      <svg class="deco" width="918" height="340" viewBox="0 0 918 340" fill="none" aria-hidden="true">
+        <!-- 白线是一只斜置扁椭圆（半轴 126×52、倾角 −43°），条压住右半，
+             只露上拱 / 左缘 / 下缘；下缘被卡片框（z-index 2）切住 -->
+        <ellipse cx="122" cy="230" rx="126" ry="52" transform="rotate(-43 122 230)"
+                 stroke="rgba(255,255,255,.68)" stroke-width="3.4"/>
+      </svg>
+      <div class="cnum"><span>1</span></div>
+      <div class="bar-wrap">
+        <div class="bar"><span class="ttl">健全安全责任体系</span></div>
+        <i class="dot d1"></i><i class="dot d2"></i>
+      </div>
+    </div>
+    <div class="frame">
+      <div class="card">
+        <div class="concl">压实党政同责、一岗双责，把责任落到岗到人。</div>
+        <ul class="list">
+          <li>建立领导干部安全生产职责清单，实行<span class="hl">年度述职</span>制度。</li>
+          <li>规模以上企业全部设置安全总监，配齐专职管理人员。</li>
+          <li>推行企业内部隐患报告奖励机制，鼓励一线员工主动上报。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sechead">
+      <svg class="deco" width="918" height="340" viewBox="0 0 918 340" fill="none" aria-hidden="true">
+        <!-- 白线是一只斜置扁椭圆（半轴 126×52、倾角 −43°），条压住右半，
+             只露上拱 / 左缘 / 下缘；下缘被卡片框（z-index 2）切住 -->
+        <ellipse cx="122" cy="230" rx="126" ry="52" transform="rotate(-43 122 230)"
+                 stroke="rgba(255,255,255,.68)" stroke-width="3.4"/>
+      </svg>
+      <div class="cnum"><span>2</span></div>
+      <div class="bar-wrap">
+        <div class="bar"><span class="ttl">主要指标</span></div>
+        <i class="dot d1"></i><i class="dot d2"></i>
+      </div>
+    </div>
+    <div class="frame">
+      <div class="card">
+        <div class="concl">三年行动设定三项核心指标，逐年考核。</div>
+        <ul class="list">
+          <li>重点行业领域事故总量持续下降，重特大事故<span class="hl">零发生</span>。</li>
+        </ul>
+        <div class="metrics">
+          <div class="m">
+            <div class="name">企业自查率</div>
+            <div class="val">100<span class="unit">%</span></div>
+            <div class="note">较上年 +12 个百分点</div>
+          </div>
+          <div class="m">
+            <div class="name">隐患整改率</div>
+            <div class="val">98.6<span class="unit">%</span></div>
+            <div class="note">重大隐患全部销号</div>
+          </div>
+          <div class="m">
+            <div class="name">培训覆盖人数</div>
+            <div class="val">128<span class="unit">万人次</span></div>
+            <div class="note">含三项岗位人员</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="qr">二维码<br>184×184</div>
+    <div class="l1">来源：××市应急管理局　　制作：××融媒体中心</div>
+    <div class="l2">监制 · 统筹 · 编辑 · 设计</div>
+  </div>
+
+  <div class="tip">版式样张 · 文字与数字均为示意，不代表任何真实文件</div>
+</div>
+</body>
+</html>

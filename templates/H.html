@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>既有住宅加装电梯新政来了</title>
+<style>
+  :root{
+    --bg:#0570F0;
+    --bg-deep:#0463E4;
+    --mint-1:#EFFDF6;
+    --mint-2:#CDF6E3;
+    --card:#FCFEFF;
+    --ink:#0E53A6;
+    --ink-2:#0B4A9A;
+    --sec:#0A55C8;
+    --tag:#1367E6;
+    --tag-2:#0B51C4;
+    --line:#A9CDF7;
+    --bullet:#4C46C8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:#0570F0;}
+  body{
+    width:1080px;
+    font-family:"Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:geometricPrecision;
+  }
+  .canvas{
+    position:relative;
+    width:1080px;
+    overflow:hidden;
+    background:
+      radial-gradient(900px 620px at 50% 0%, rgba(120,190,255,.30), rgba(120,190,255,0) 72%),
+      radial-gradient(1500px 1100px at 45% 100%, rgba(126,196,255,.55), rgba(110,180,255,.22) 46%, rgba(100,175,255,0) 74%),
+      linear-gradient(180deg,#0570F0 0%,#0569EC 40%,#0A73F1 68%,#1B84F3 88%,#2C90F5 100%);
+  }
+
+  /* ---------- 报头 ---------- */
+  .masthead{position:relative;padding-top:48px;
+    background:linear-gradient(180deg,#0466E8 0%,#086EEF 30%,#1880F2 58%,#2A8CF4 74%,rgba(42,140,244,0) 100%);}
+  .masthead::after{
+    content:"";position:absolute;left:50%;top:742px;width:1700px;height:880px;
+    transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(ellipse at 50% 5%, rgba(176,219,255,.55) 0%, rgba(158,210,255,.44) 26%, rgba(142,200,255,.24) 46%, rgba(138,196,255,.08) 62%, rgba(138,196,255,0) 74%);
+    pointer-events:none;
+  }
+  .kicker{
+    position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:22px;
+    font-size:33px;font-weight:400;letter-spacing:.30em;margin-right:-.30em;color:rgba(255,255,255,.94);
+  }
+  .kicker i{display:block;width:104px;height:2px;background:rgba(255,255,255,.55);border-radius:2px;}
+  h1{
+    position:relative;z-index:2;margin-top:36px;text-align:center;
+    font-size:127px;line-height:1.14;font-weight:900;letter-spacing:.01em;color:#fff;
+    text-shadow:0 5px 0 rgba(3,66,170,.30), 0 14px 34px rgba(2,52,140,.34);
+  }
+  .bubble{
+    position:relative;z-index:3;display:block;width:max-content;margin:26px auto 0;
+    padding:6px 54px 14px;border-radius:999px;background:#fff;
+    font-size:50px;font-weight:900;letter-spacing:.06em;color:#0B63E6;
+    box-shadow:0 12px 26px rgba(2,52,140,.28), inset 0 -4px 0 rgba(180,215,255,.55);
+  }
+  .bubble::after{
+    content:"";position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);
+    width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;
+    border-top:20px solid #fff;
+  }
+  .hero{position:relative;z-index:2;width:1080px;height:440px;margin-top:20px;}
+
+  /* ---------- 导语 ---------- */
+  .lead{
+    position:relative;z-index:2;margin-top:26px;text-align:center;
+    font-size:57px;line-height:1.62;font-weight:900;color:#fff;letter-spacing:.02em;
+    text-shadow:0 4px 14px rgba(2,60,160,.32);
+  }
+  .cue{
+    position:relative;z-index:2;display:block;width:max-content;margin:38px auto 0;
+    padding:8px 40px 14px;border:3px solid rgba(255,255,255,.72);border-radius:999px;
+    font-size:40px;font-weight:700;color:#fff;letter-spacing:.04em;
+    background:rgba(255,255,255,.10);
+  }
+  .arrowdown{position:relative;z-index:2;display:flex;justify-content:center;margin-top:30px;}
+
+  /* ---------- 内容段 ---------- */
+  .body{position:relative;z-index:2;padding:56px 40px 0;}
+  .sec{position:relative;margin-bottom:104px;}
+  .sechead{
+    position:relative;z-index:4;display:inline-block;margin-left:18px;
+    padding:10px 52px 16px;border-radius:999px;
+    background:linear-gradient(112deg,var(--mint-1) 0%,#E2FBF0 46%,var(--mint-2) 100%);
+    font-size:76px;font-weight:900;line-height:1.24;letter-spacing:.02em;color:var(--sec);
+    box-shadow:0 10px 24px rgba(2,52,140,.20), inset 0 3px 0 rgba(255,255,255,.95);
+  }
+  .card{
+    position:relative;z-index:2;margin-top:-24px;
+    padding:56px 54px 52px;border-radius:36px;
+    background:linear-gradient(180deg,#FFFFFF 0%,#F2F8FF 100%);
+    box-shadow:0 0 0 4px rgba(255,255,255,.16), 0 24px 48px rgba(3,45,120,.22);
+  }
+  .card.tight{padding:50px 54px 46px;}
+
+  /* 条目 */
+  .item{display:flex;gap:20px;align-items:flex-start;margin-bottom:30px;}
+  .item:last-child{margin-bottom:0;}
+  .item .tri{
+    flex:0 0 auto;margin-top:19px;width:0;height:0;
+    border-left:21px solid var(--bullet);
+    border-top:13px solid transparent;border-bottom:13px solid transparent;
+  }
+  .item p{font-size:48px;line-height:1.72;font-weight:400;color:var(--ink);letter-spacing:.005em;}
+  .item p b{font-weight:700;color:var(--ink-2);}
+
+  /* 分隔虚线 */
+  .dash{height:0;border-top:3px dashed #A6C9EF;margin:36px 6px;}
+
+  /* 子框（带顶部标签） */
+  .box{
+    position:relative;margin:46px 0 0;padding:38px 32px 28px;
+    border:3.5px solid var(--line);border-radius:20px;background:#fff;
+  }
+  .box:first-of-type{margin-top:44px;}
+  .box .lab{
+    position:absolute;left:50%;top:-27px;transform:translateX(-50%);
+    padding:4px 26px 8px;border-radius:10px;background:linear-gradient(180deg,#2C86F6 0%,#1058D2 100%);
+    color:#fff;font-size:33px;font-weight:700;line-height:1.3;white-space:nowrap;
+    box-shadow:0 6px 14px rgba(4,45,120,.22), inset 0 2px 0 rgba(255,255,255,.28);
+  }
+  .box p{font-size:45px;line-height:1.58;font-weight:400;color:#12579F;text-align:center;letter-spacing:.005em;}
+  .box p b{font-weight:700;color:#0B4A9A;}
+  .box .big{font-size:53px;font-weight:500;color:#12579F;}
+  .boxes{gap:0;}
+  .boxes .box + .box{margin-top:40px;}
+
+  /* 页脚 */
+  .footer{
+    position:relative;z-index:2;margin-top:44px;padding:96px 0 104px;
+    display:flex;align-items:center;justify-content:center;gap:18px;
+  }
+  .footer span{font-size:38px;font-weight:700;color:#fff;letter-spacing:.06em;}
+</style>
+</head>
+<body>
+<div class="canvas" id="canvas">
+
+  <header class="masthead">
+    <div class="kicker"><i></i>政策权威速览<i></i></div>
+    <h1>既有住宅加装电梯<br>新政来了</h1>
+    <div class="bubble">与你相关</div>
+
+    <div class="hero">
+      <svg width="1080" height="440" viewBox="0 0 1080 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gBlueTop" x1="0" y1="0" x2="0.25" y2="1">
+            <stop offset="0" stop-color="#7CC0FF"/><stop offset="0.45" stop-color="#3B8CF2"/><stop offset="1" stop-color="#1560D8"/>
+          </linearGradient>
+          <linearGradient id="gBlueSide" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4E9BF4"/><stop offset="1" stop-color="#0E55C6"/>
+          </linearGradient>
+          <linearGradient id="gWhiteBody" x1="0.1" y1="0" x2="0.35" y2="1">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.42" stop-color="#F0F7FF"/><stop offset="0.78" stop-color="#CFE3FA"/><stop offset="1" stop-color="#A9C9EF"/>
+          </linearGradient>
+          <linearGradient id="gPaper" x1="0" y1="0" x2="0.35" y2="1">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDF6FF"/>
+          </linearGradient>
+          <linearGradient id="gClip" x1="0" y1="0" x2="0.2" y2="1">
+            <stop offset="0" stop-color="#A8D8FF"/><stop offset="1" stop-color="#4A93EC"/>
+          </linearGradient>
+          <filter id="shBig" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="16"/>
+          </filter>
+          <filter id="shSml" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="7"/>
+          </filter>
+        </defs>
+
+        <!-- 地面柔和投影 -->
+        <ellipse cx="536" cy="356" rx="392" ry="42" fill="#0A4699" opacity=".28" filter="url(#shBig)"/>
+
+        <!-- 右侧后置蓝色方盒 -->
+        <g transform="translate(838,212) rotate(16) scale(.92)">
+          <rect x="0" y="0" width="146" height="126" rx="24" fill="url(#gBlueSide)" opacity=".96"/>
+          <rect x="0" y="0" width="146" height="34" rx="17" fill="#9BD2FF" opacity=".42"/>
+          <rect x="20" y="52" width="106" height="12" rx="6" fill="#D7ECFF" opacity=".38"/>
+          <rect x="20" y="78" width="72" height="12" rx="6" fill="#D7ECFF" opacity=".26"/>
+        </g>
+
+        <!-- 左侧：蓝色文件夹 -->
+        <g transform="translate(104,198) rotate(-7)">
+          <rect x="8" y="42" width="246" height="146" rx="30" fill="#0B4CAA" opacity=".34" filter="url(#shSml)"/>
+          <rect x="0" y="0" width="246" height="152" rx="30" fill="url(#gBlueTop)"/>
+          <rect x="0" y="0" width="246" height="52" rx="26" fill="#2E80E9"/>
+          <rect x="0" y="44" width="246" height="4" fill="#0B54C4" opacity=".35"/>
+          <path d="M26 8 H220" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+          <rect x="0" y="104" width="246" height="48" rx="24" fill="#1467DB" opacity=".92"/>
+          <rect x="0" y="112" width="246" height="12" rx="6" fill="#7FC2FF" opacity=".30"/>
+          <rect x="170" y="62" width="58" height="38" rx="12" fill="#EAF5FF"/>
+          <rect x="182" y="72" width="34" height="18" rx="9" fill="#4A93EC"/>
+          <circle cx="196" cy="81" r="4" fill="#EAF5FF"/>
+        </g>
+
+        <!-- 中部：写字板 -->
+        <g transform="translate(398,78) rotate(-3)">
+          <rect x="16" y="34" width="252" height="262" rx="24" fill="#0B4CAA" opacity=".30" filter="url(#shSml)"/>
+          <rect x="0" y="20" width="252" height="260" rx="24" fill="url(#gPaper)"/>
+          <rect x="14" y="34" width="224" height="232" rx="16" fill="#FBFDFF"/>
+          <rect x="34" y="58" width="84" height="56" rx="10" fill="#66AFF7"/>
+          <g fill="#CFE2FA">
+            <rect x="34" y="136" width="184" height="15" rx="7.5"/>
+            <rect x="34" y="168" width="184" height="15" rx="7.5"/>
+            <rect x="34" y="200" width="126" height="15" rx="7.5"/>
+            <rect x="34" y="232" width="158" height="15" rx="7.5"/>
+          </g>
+          <rect x="56" y="-18" width="140" height="48" rx="16" fill="url(#gClip)"/>
+          <rect x="90" y="-34" width="72" height="26" rx="11" fill="#C7E5FF"/>
+          <rect x="56" y="16" width="140" height="10" rx="5" fill="#2C7FE0" opacity=".40"/>
+          <circle cx="72" cy="4" r="5" fill="#EAF5FF" opacity=".9"/>
+          <circle cx="180" cy="4" r="5" fill="#EAF5FF" opacity=".9"/>
+        </g>
+
+        <!-- 右侧：门禁卡 -->
+        <g transform="translate(694,182) rotate(23) scale(.95)">
+          <rect x="14" y="30" width="228" height="118" rx="26" fill="#0B4CAA" opacity=".30" filter="url(#shSml)"/>
+          <rect x="0" y="0" width="236" height="118" rx="26" fill="url(#gWhiteBody)"/>
+          <rect x="22" y="24" width="54" height="44" rx="8" fill="#CFE4FB"/>
+          <rect x="30" y="37" width="38" height="5" rx="2.5" fill="#8FBDF0"/>
+          <rect x="30" y="50" width="38" height="5" rx="2.5" fill="#8FBDF0"/>
+          <rect x="98" y="28" width="112" height="14" rx="7" fill="#2E80E9" opacity=".55"/>
+          <rect x="98" y="54" width="78" height="12" rx="6" fill="#A9CBF2"/>
+          <rect x="98" y="80" width="52" height="10" rx="5" fill="#D6E9FD"/>
+          <circle cx="203" cy="92" r="13" fill="#2E80E9" opacity=".22"/>
+        </g>
+
+        <!-- 装饰点 -->
+        <circle cx="352" cy="126" r="9" fill="#FFFFFF" opacity=".50"/>
+        <circle cx="666" cy="336" r="7" fill="#FFFFFF" opacity=".40"/>
+        <circle cx="130" cy="152" r="6" fill="#FFFFFF" opacity=".34"/>
+        <circle cx="908" cy="352" r="8" fill="#FFFFFF" opacity=".28"/>
+      </svg>
+    </div>
+
+    <div class="lead">全市将用3年左右时间，<br>基本完成老旧小区住宅<br>电梯加装任务</div>
+    <div class="cue">哪些内容和你有关？</div>
+    <div class="arrowdown">
+      <svg width="66" height="46" viewBox="0 0 66 46" fill="none">
+        <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity=".92"/>
+          <stop offset="1" stop-color="#8FC4FF" stop-opacity=".45"/>
+        </linearGradient></defs>
+        <path d="M4 5 H62 L33 41 Z" fill="url(#ag)" opacity=".55" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <section class="sec">
+      <div class="sechead">谁能申请？</div>
+      <div class="card">
+        <div class="item">
+          <div class="tri"></div>
+          <p>本市已建成投入使用的四层及以上<br>无电梯住宅，均可提出申请</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sechead">费用多少？</div>
+      <div class="card">
+        <div class="item">
+          <div class="tri"></div>
+          <p>加装费用由业主自筹与财政补贴<br>共同构成</p>
+        </div>
+        <div class="item">
+          <div class="tri"></div>
+          <p>每部电梯财政补贴最高不超过20万元</p>
+        </div>
+
+        <div class="dash"></div>
+
+        <div class="boxes">
+          <div class="box">
+            <div class="lab">业主自筹</div>
+            <p>费用由本单元业主按楼层系数分摊，<br>楼层越高分摊比例越高</p>
+          </div>
+          <div class="box">
+            <div class="lab">财政补贴</div>
+            <p>按电梯总造价的一定比例给予补助，<br>具体标准由各区县确定</p>
+          </div>
+          <div class="box">
+            <div class="lab">住房公积金</div>
+            <p>业主本人及配偶可提取住房公积金，<br>用于支付个人分摊的加装费用，提取<br>总额不超过分摊额</p>
+          </div>
+          <div class="box">
+            <div class="lab">住宅专项维修资金</div>
+            <p>经业主依法表决同意后，可按程序<br>申请列支住宅专项维修资金</p>
+          </div>
+          <div class="box">
+            <div class="lab">特殊困难家庭</div>
+            <p>低保、特困等家庭可申请额外补助，<br>差额部分予以兜底</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sechead">如何出资？</div>
+      <div class="card tight">
+        <div class="item">
+          <div class="tri"></div>
+          <p>加装费用按楼层系数逐户分摊到户</p>
+        </div>
+        <div class="dash"></div>
+        <div class="item">
+          <div class="tri"></div>
+          <p>业主可提取本人及配偶的公积金<br>用于个人出资</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sechead">享受哪些补贴？</div>
+      <div class="card">
+        <div class="item">
+          <div class="tri"></div>
+          <p>财政补贴主要用于电梯井道、连廊等<br>土建施工及设备购置安装费用</p>
+        </div>
+
+        <div class="boxes">
+          <div class="box">
+            <div class="lab">六层及以上住宅加装</div>
+            <p class="big">补贴比例约50%左右</p>
+          </div>
+          <div class="box">
+            <div class="lab">四至五层住宅加装</div>
+            <p class="big">补贴比例约40%左右</p>
+          </div>
+          <div class="box">
+            <div class="lab">特殊困难家庭</div>
+            <p class="big">补贴比例再上浮10个百分点</p>
+          </div>
+          <div class="box">
+            <div class="lab">原址重建同步加装</div>
+            <p class="big">按同类标准享受补贴<br>不重复计发</p>
+          </div>
+        </div>
+
+        <div class="dash" style="margin-top:46px"></div>
+
+        <div class="item">
+          <div class="tri"></div>
+          <p>市级统一制定加装电梯技术标准<br>和验收规范</p>
+        </div>
+
+        <div class="dash"></div>
+
+        <div class="item">
+          <div class="tri"></div>
+          <p>补贴资金在竣工验收后一次性拨付，<br>单部电梯补贴总额不超过工程结算<br>价款的50%</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sechead">哪些住宅符合？</div>
+      <div class="card">
+        <div class="item">
+          <div class="tri"></div>
+          <p>优先支持2000年底前建成的住宅</p>
+        </div>
+
+        <div class="box" style="margin-top:52px">
+          <div class="lab">须同时满足三项条件</div>
+          <p>经房屋安全鉴定不存在结构安全隐<br>患，且未列入近期征收拆迁计划，<br>本单元业主依法表决同意并完成公<br>示程序</p>
+        </div>
+
+        <div class="item" style="margin-top:56px">
+          <div class="tri"></div>
+          <p>加装位置须符合规划、消防等<br>技术要求，不得占用消防通道</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sechead">如何申请？</div>
+      <div class="card">
+        <div class="item">
+          <div class="tri"></div>
+          <p>业主委员会或受托的物业服务企业<br>向所在街道（乡镇）提出书面申请<br>并提交材料</p>
+        </div>
+        <div class="item" style="margin-top:44px">
+          <div class="tri"></div>
+          <p>材料包括业主意见征询结果、设计方<br>案和资金筹措方案等</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <div style="width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.20);
+                display:flex;align-items:center;justify-content:center;font-size:15px;
+                font-weight:700;color:#fff;letter-spacing:.02em">LOGO</div>
+    <span>××融媒体中心出品</span>
+  </footer>
+
+  <div style="text-align:center;font-size:24px;color:rgba(255,255,255,.55);
+              padding:0 0 44px;letter-spacing:.04em">版式样张 · 文字与数字均为示意</div>
+
+</div>
+<script>
+  window.addEventListener('load', function(){
+    document.title = 'H' + document.documentElement.scrollHeight;
+  });
+</script>
+</body>
+</html>
