@@ -17,6 +17,8 @@ desktop.ini
 !examples/*.jpg
 !assets/*.png
 !templates/assets/*.png
+!refs/*.jpg
+!refs/*.png
 
 # 临时项目目录
 output/
